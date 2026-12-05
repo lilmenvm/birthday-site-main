@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Birthday For Tamara ❤️</title>
+
+    <!-- Google Font: Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"></script>
+</head>
+
+<body class="countdown-locked">
+
+    <div class="background"></div>
+    <div class="stars" id="stars"></div>
+    <canvas id="final-fireworks" class="hidden" aria-hidden="true"></canvas>
+
+    <!-- Subtle Stage Progress Indicator -->
+    <div id="stage-indicator" class="stage-indicator" aria-live="polite">
+        <div class="stage-indicator-meta">
+            <span id="stage-label" class="stage-label">Countdown</span>
+            <span id="stage-counter" class="stage-counter">1 / 6</span>
+        </div>
+        <div class="stage-progress-track" aria-hidden="true">
+            <div id="stage-progress-fill" class="stage-progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Animated Birthday Bunting Banner -->
+    <div class="birthday-banner" aria-hidden="true">
+        <div class="banner-string">
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+            <span class="flag"></span>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div id="music-widget">
+
+        <audio id="birthday-audio" src="audio/lma_bywhshny.mp3" preload="metadata" loop></audio>
+
+        <div class="music-cover-frame">
+            <img src="images/photo.jpeg" alt="Tamara Music Cover" class="music-cover">
+        </div>
+
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <div class="audio-progress-wrap">
+            <input id="audio-progress" class="audio-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Song progress">
+            <div class="audio-time-row">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">0:00</span>
+            </div>
+        </div>
+
+        <button id="music-toggle" type="button">
+            ▶ Play Music 🎵
+        </button>
+
+        <div class="volume-controls" aria-label="Audio volume controls">
+            <button id="mute-toggle" class="mute-btn" type="button" aria-label="Mute or unmute audio" title="Mute / Unmute">🔊</button>
+            <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume level">
+        </div>
+
+    </div>
+
+    <!-- Countdown Section -->
+    <section id="countdown-section">
+
+        <h1>A Special Birthday For Tamara ❤️</h1>
+
+        <p>
+            Something beautiful is waiting for you...
+            Are you ready for your surprise?
+        </p>
+
+        <div id="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+        <button id="start-button" class="countdown-disabled" type="button" aria-disabled="true">
+            Start The Surprise ❤️
+        </button>
+
+    </section>
+
+    <!-- Gift Section -->
+    <section id="gift-section" class="hidden">
+
+        <h1>Hey Tamara! 🎀</h1>
+
+        <p>
+            I have prepared something special for you.
+            Click on the gift to discover your surprise!
+        </p>
+
+        <div class="gift-box">
+
+            <div id="gift-box" class="gift-icon" onclick="openGift()">
+                🎁
+            </div>
+
+        </div>
+
+        <button id="open-gift" type="button">
+            Open Your Gift ❤️
+        </button>
+
+    </section>
+
+    <!-- Birthday Message Section -->
+    <section id="message-section" class="hidden">
+
+        <h1>Happy Birthday Tamara! 🎂</h1>
+
+        <p id="birthday-message" data-full-text="Kol sana wenty agmal 7aga fel donya, w agmal 7aga 7asaletly. W kol sana wenty mabsoota w nage7a, w bet7a2a2y kol elly betetmaney.&#10;&#10;Msh 3aref a2olek ad eh ana batmanna ashoofek dayman far7ana,  Ya rab el sana el gedida teb2a malyana de7k w ra7et bal w zekrayat 7elwa, w teb2a a7la men kol el sneen elly 3addet.&#10;&#10;3ayezek te3rafy enek shakhs momayez gedan, w en leky makan kbeer 3andy. W zay ma oltelik abl keda, mahma katabt mesh ha3raf awseflek ad eh batmannalek kol el kheir wel sa3ada، zay ma kont dayman bashoofek aktar wa7da betefra7ely w betetbasatly fe ay 7aga 7elwa te7saly.&#10;&#10;Msh hanker enek wa7ashteny, w msh hanker en ana za3lan menek, bas fe nafs el wa2t ana fakerak w mesh naseek.&#10;&#10;3amatan, de hedeya baseeta, hatshofeeha fe 3 da2aye2 keda, bas ana begad 2a3adt shahr kamel bashtaghal 3ala el website da, w kont 3ayez a3mel 7aga teb2a zekra 7elwa w dayma mabena. ❤️">
+            Kol sana wenty agmal 7aga fel donya, w agmal 7aga 7asaletly. W kol sana wenty mabsoota w nage7a, w bet7a2a2y kol elly betetmaney.
+
+            Msh 3aref a2olek ad eh ana batmanna ashoofek dayman far7ana, w ad eh wogoodak fe 7ayaty 7aga ghaliya 3alaya. Ya rab el sana el gedida teb2a malyana de7k w ra7et bal w zekrayat 7elwa, w teb2a a7la men kol el sneen elly 3addet.
+
+            3ayezek te3rafy enek shakhs momayez gedan, w en leky makan kbeer 3andy. W zay ma oltelik abl keda, mahma katabt mesh ha3raf awseflek ad eh batmannalek kol el kheir wel sa3ada، zay ma kont dayman bashoofek aktar wa7da betefra7ely w betetbasatly fe ay 7aga 7elwa te7saly.
+
+            Msh hanker enek wa7ashteny, w msh hanker en ana za3lan menek, bas fe nafs el wa2t ana fakerak w mesh naseek.
+
+            3ametan, de hadeya baseeta, hatshofeeha fe 3 da2aye2 keda, bas ana begad 2a3adt shahr kamel bashtaghal 3ala el website da, w kont 3ayez a3mel 7aga teb2a zekra 7elwa w dayma mabena. ❤️
+        </p>
+
+        <button id="gallery-button" type="button">
+            See Our Memories 📸
+        </button>
+
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery-section" class="hidden">
+
+        <h1>Beautiful Memories 📸</h1>
+
+        <p>
+            Every picture tells a beautiful story ❤️
+        </p>
+
+        <div class="gallery">
+
+            <figure class="memory-card" style="--tilt: -2.5deg;" data-story="Always cheering me on to focus on my studies and programming.">
+                <span class="memory-badge">01</span>
+                <img src="images/ph1.jpeg" alt="Always Supporting Me">
+                <figcaption>Always Supporting Me ✨</figcaption>
+            </figure>
+
+            <figure class="memory-card" style="--tilt: 2.5deg;" data-story="Never regretted a single talk with you—one of the best parts of my life.">
+                <span class="memory-badge">02</span>
+                <img src="images/ph2.jpeg" alt="Best Words Ever">
+                <figcaption>Best Words Ever 💜</figcaption>
+            </figure>
+
+            <figure class="memory-card" style="--tilt: -2deg;" data-story="Our shared watchlist and late-night mystery links.">
+                <span class="memory-badge">03</span>
+                <img src="images/ph3.jpeg" alt="Mystery Nights">
+                <figcaption>Mystery Nights 🎬</figcaption>
+            </figure>
+
+            <figure class="memory-card" style="--tilt: 2.5deg;" data-story="Go study! Even our playful teasing always comes with laughs.">
+                <span class="memory-badge">04</span>
+                <img src="images/ph4.jpeg" alt="Go Study Tease">
+                <figcaption>Go Study Tease 😂</figcaption>
+            </figure>
+
+            <figure class="memory-card" style="--tilt: -2.5deg;" data-story="Wishing you success in everything you do—and I will always be there for you.">
+                <span class="memory-badge">05</span>
+                <img src="images/ph5.jpeg" alt="Always By Your Side">
+                <figcaption>Always By Your Side 🌸</figcaption>
+            </figure>
+
+            <figure class="memory-card" style="--tilt: 2deg;" data-story="Right back to chatting after a quick break.">
+                <span class="memory-badge">06</span>
+                <img src="images/ph6.jpeg" alt="Quick Break">
+                <figcaption>Quick Break 💕</figcaption>
+            </figure>
+
+        </div>
+
+        <button id="wish-button" type="button">
+            Make A Wish 🕯️
+        </button>
+
+    </section>
+
+    <!-- Make A Wish / Cake Section -->
+    <section id="wish-section" class="hidden">
+
+        <h1>Make A Wish, Tamara! ✨</h1>
+
+        <p id="wish-instruction">
+            Close your eyes, make a special wish, and tap the candle to blow it out...
+        </p>
+
+        <div class="cake-stage" id="cake-stage" aria-label="Birthday cake with a candle">
+            <div id="cake-candle" class="cake-candle lit" role="button" tabindex="0" aria-label="Blow out birthday candle">
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-smoke" id="candle-smoke" aria-hidden="true">💨</span>
+                <span class="candle-stick"></span>
+            </div>
+
+            <div class="birthday-cake">
+                <div class="cake-icing"></div>
+                <div class="cake-sprinkles">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-body"></div>
+                <div class="cake-plate"></div>
+            </div>
+        </div>
+
+        <p id="wish-result" class="wish-result hidden">
+            Your wish will come true ✨
+        </p>
+
+        <button id="final-button" type="button">
+            One Last Surprise 💜
+        </button>
+
+    </section>
+
+    <!-- Final Section -->
+    <section id="final-section" class="hidden">
+
+        <h1>To Tamara ❤️</h1>
+
+        <p>
+            May your days always be filled with happiness,
+            laughter, and beautiful surprises.
+            May all your dreams come true.
+            Keep shining and always be yourself.
+            Happy Birthday, Tamara! 🎂💜
+        </p>
+
+        <!-- Little Notes / Fortune Box -->
+        <div class="little-notes-box" id="little-notes-box">
+            <div class="little-notes-header">
+                <span class="little-notes-badge">Little Note For You 💌</span>
+                <span id="little-note-counter" class="little-note-counter">1 / 6</span>
+            </div>
+            <p id="little-note-text" class="little-note-text" role="button" tabindex="0" title="Tap for another note">
+                Reminder: Your smile genuinely brightens every room—even on tired study days. ✨
+            </p>
+            <button id="next-note-btn" class="little-note-btn" type="button">
+                Next Note 🎲
+            </button>
+        </div>
+
+        <h2>Made With Love ❤️</h2>
+
+        <div class="final-actions">
+            <button id="card-button" class="card-btn" type="button">
+                View Greeting Card 💌
+            </button>
+
+            <button id="replay-button" class="replay-btn" type="button">
+                Replay Surprise 🔄
+            </button>
+        </div>
+
+        <p class="created-by">Created by Mohamed ❤️</p>
+
+    </section>
+
+    <!-- Keepsake Greeting Card Modal -->
+    <div id="greeting-card-modal" class="greeting-modal hidden" role="dialog" aria-modal="true" aria-label="Tamara Birthday Greeting Card">
+        <div class="greeting-card-box">
+            <button id="close-card-modal" class="greeting-close-btn" type="button" aria-label="Close greeting card">✕</button>
+
+            <span class="greeting-badge">Special Keepsake ✨</span>
+            <h2 class="greeting-card-title">Happy Birthday, Tamara! 🎂</h2>
+            <p class="greeting-card-text">
+                Wishing you endless joy, warm laughter, and every dream coming true.
+                Keep shining bright and always be yourself. 💜
+            </p>
+            <div class="greeting-card-footer">
+                <span>With Love, Mohamed ❤️</span>
+            </div>
+
+            <div class="greeting-modal-actions">
+                <button id="download-card-btn" class="download-card-btn" type="button">
+                    Download Card PNG 📥
+                </button>
+            </div>
+            <p id="download-card-status" class="download-status hidden" aria-live="polite"></p>
+            <p class="greeting-tip">Tip: Save the PNG or take a screenshot to keep this card</p>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged Memory Photo">
+
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+            <p id="lightbox-story" class="lightbox-story"></p>
+        </div>
+
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
